@@ -9,6 +9,11 @@ spring:
     mongodb:
       uri: mongodb://admin:admin@localhost:27017/profile-service?authSource=admin
 
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/KeyCloak-hieudv
 
 idp:
   url: http://localhost:8180
