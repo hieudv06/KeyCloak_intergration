@@ -6,9 +6,12 @@ import com.hieudv.profile.dto.identity.UserCreationParam;
 import com.hieudv.profile.dto.request.RegistrationRequest;
 import com.hieudv.profile.dto.response.ProfileResponse;
 import com.hieudv.profile.entity.Profile;
+import com.hieudv.profile.exception.AppException;
+import com.hieudv.profile.exception.ErrorNormalizer;
 import com.hieudv.profile.mapper.ProfileMapper;
 import com.hieudv.profile.repository.IdentityClient;
 import com.hieudv.profile.repository.ProfileRepository;
+import feign.FeignException;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -28,6 +31,7 @@ public class ProfileService {
     ProfileRepository profileRepository;
     ProfileMapper profileMapper;
     IdentityClient identityClient;
+    ErrorNormalizer errorNormalizer;
 
     @Value("${idp.client-id}")
     @NonFinal
@@ -43,6 +47,9 @@ public class ProfileService {
     }
 
     public ProfileResponse register(RegistrationRequest request) {
+        try{
+
+
 
         //Create account in KeyCloak
 
@@ -83,6 +90,11 @@ public class ProfileService {
         profile.setUserId(userId);
         profile = profileRepository.save(profile);
         return profileMapper.toProfileResponse(profile);
+
+        }catch (FeignException exception){
+
+           throw  errorNormalizer.handleKeyCloakException(exception);
+        }
     }
 
     private String extractUserId(ResponseEntity<?> response) {
