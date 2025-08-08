@@ -4,4 +4,11 @@ export const CONFIG = {
 
 export const API = {
   REGISTRATION: "/register",
+  MY_PROFILE: "/my-profile",
+};
+
+export const KEYCLOACK_CONFIG = {
+  url: "http://localhost:8180",
+  realm: "KeyCloak-hieudv",
+  clientId: "KeyCloak_Web_App_hieudv",
 };

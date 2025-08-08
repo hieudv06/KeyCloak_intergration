@@ -7,6 +7,7 @@ import com.hieudv.profile.dto.request.RegistrationRequest;
 import com.hieudv.profile.dto.response.ProfileResponse;
 import com.hieudv.profile.entity.Profile;
 import com.hieudv.profile.exception.AppException;
+import com.hieudv.profile.exception.ErrorCode;
 import com.hieudv.profile.exception.ErrorNormalizer;
 import com.hieudv.profile.mapper.ProfileMapper;
 import com.hieudv.profile.repository.IdentityClient;
@@ -19,6 +20,7 @@ import lombok.experimental.NonFinal;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -44,6 +46,12 @@ public class ProfileService {
     public List<ProfileResponse> getAllProfiles() {
         var profiles = profileRepository.findAll();
         return profiles.stream().map(profileMapper::toProfileResponse).toList();
+    }
+    public ProfileResponse getMyProfiles(){
+        var authentication = SecurityContextHolder.getContext().getAuthentication();
+       String userId = authentication.getName();
+       var profile = profileRepository.findByUserId(userId).orElseThrow(() -> new AppException(ErrorCode.UNAUTHENTICATED));
+        return profileMapper.toProfileResponse(profile);
     }
 
     public ProfileResponse register(RegistrationRequest request) {
