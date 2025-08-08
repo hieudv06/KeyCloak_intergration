@@ -1,0 +1,16 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /profile
+spring:
+  application:
+    name: profile-service
+  data:
+    mongodb:
+      uri: mongodb://admin:admin@localhost:27017/profile-service?authSource=admin
+
+
+idp:
+  url: http://localhost:8180
+  client-id: KeyCloak_app_hieudv
+  client-secret: A0kZp5trEUHuUIHq5v1nJsPj865h001O
